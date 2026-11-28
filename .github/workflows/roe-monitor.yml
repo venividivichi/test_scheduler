@@ -1,0 +1,53 @@
+name: ROE monitor (черга 3.1)
+
+on:
+  schedule:
+    # Кожні 15 хв, 09:00–21:59 UTC (= 11:00–23:59 Київ взимку, 12:00–00:59 влітку).
+    # Чи справді перевіряти, вирішує сам скрипт за київським часом і станом.
+    - cron: '*/15 9-21 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Перевірити зараз, ігноруючи розклад'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roe-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Перевірка графіка
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          QUEUE: '3.1'
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: node check.js
+
+      - name: Зберегти стан
+        run: |
+          if [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "state: $(TZ=Europe/Kyiv date '+%d.%m %H:%M')"
+            git push
+          else
+            echo "Стан не змінився"
+          fi
