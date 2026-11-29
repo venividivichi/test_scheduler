@@ -1,10 +1,6 @@
 name: ROE monitor (черга 3.1)
 
 on:
-  schedule:
-    # Кожні 15 хв, 09:00–21:59 UTC (= 11:00–23:59 Київ взимку, 12:00–00:59 влітку).
-    # Чи справді перевіряти, вирішує сам скрипт за київським часом і станом.
-    - cron: '7,22,37,52 9-21 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -39,7 +35,7 @@ jobs:
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           QUEUE: '3.1'
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          FORCE: ${{ inputs.force }}
         run: node check.js
 
       - name: Зберегти стан
