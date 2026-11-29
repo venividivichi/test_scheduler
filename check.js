@@ -11,12 +11,12 @@ const WEBHOOK = process.env.SLACK_WEBHOOK_URL;
 const STATE_FILE = process.env.STATE_FILE || 'state.json';
 const TZ = 'Europe/Kyiv';
 
-const WINDOW_START = 12; // з 12:00
-const WINDOW_END = 23; // до 23:00
+const WINDOW_START = 12 * 60; // з 12:00 (у хвилинах від півночі)
+const WINDOW_END = 23 * 60 + 40; // до ~23:30 (останній запуск cron о 23:37)
 const FAST_FROM = 19; // після 19:00 частіше, якщо змін ще не було
 const SLOW_MIN = 60;
-const FAST_MIN = 15;
-const TOLERANCE_MIN = 3; // cron у GitHub запізнюється на кілька хвилин
+const FAST_MIN = 30; // сайт оновлюється приблизно раз на 30 хв
+const TOLERANCE_MIN = 10; // cron у GitHub запізнюється, тож допуск з запасом
 
 const args = new Set(process.argv.slice(2));
 const FORCE = args.has('--force') || process.env.FORCE === 'true';
@@ -46,8 +46,8 @@ function saveState(s) {
 export function needCheck(state, now = new Date()) {
   const k = kyivParts(now);
   const mins = k.hour * 60 + k.minute;
-  if (mins < WINDOW_START * 60 || mins > WINDOW_END * 60) {
-    return { ok: false, why: `поза вікном ${WINDOW_START}:00–${WINDOW_END}:00 (${k.hour}:${String(k.minute).padStart(2, '0')})` };
+  if (mins < WINDOW_START || mins > WINDOW_END) {
+    return { ok: false, why: `поза вікном 12:00–23:30 (${k.hour}:${String(k.minute).padStart(2, '0')})` };
   }
   const changedToday = state.lastChangeDay === k.day;
   const interval = changedToday ? SLOW_MIN : (k.hour >= FAST_FROM ? FAST_MIN : SLOW_MIN);

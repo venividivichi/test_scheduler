@@ -16,18 +16,21 @@ assert.equal(parse(html, '1.1').values['28.11.2026'], '08:00 - 10:00');
 
 console.log('OK', r);
 
-// ---- розклад (Київ, зима UTC+2) ----
+// ---- розклад (Київ, зима UTC+2; cron о :07 і :37) ----
 import { needCheck } from '../check.js';
 const at = (hhmm) => new Date(`2026-11-28T${hhmm}:00+02:00`);
 const ago = (d, m) => new Date(d - m * 60000).toISOString();
+const ok = (state, t) => needCheck(state, at(t)).ok;
 
-assert.equal(needCheck({}, at('11:30')).ok, false);                       // до 12:00
-assert.equal(needCheck({}, at('23:15')).ok, false);                       // після 23:00
-assert.equal(needCheck({}, at('12:00')).ok, true);                        // перший запуск
-assert.equal(needCheck({ lastCheckAt: ago(at('14:15'), 15) }, at('14:15')).ok, false); // вдень раз на 60
-assert.equal(needCheck({ lastCheckAt: ago(at('14:58'), 58) }, at('14:58')).ok, true);  // допуск 3 хв
-assert.equal(needCheck({ lastCheckAt: ago(at('19:30'), 15) }, at('19:30')).ok, true);  // після 19 — 15 хв
-assert.equal(needCheck({ lastCheckAt: ago(at('19:30'), 15), lastChangeDay: '28.11.2026' }, at('19:30')).ok, false); // після зміни — 60 хв
-assert.equal(needCheck({ lastCheckAt: ago(at('20:30'), 60), lastChangeDay: '28.11.2026' }, at('20:30')).ok, true);
-assert.equal(needCheck({ lastCheckAt: ago(at('19:30'), 15), lastChangeDay: '27.11.2026' }, at('19:30')).ok, true);  // вчорашня зміна не рахується
+assert.equal(ok({}, '11:37'), false);                                   // до 12:00
+assert.equal(ok({}, '12:07'), true);                                    // перший запуск
+assert.equal(ok({}, '23:37'), true);                                    // останній запуск ~23:30
+assert.equal(ok({}, '23:50'), false);                                   // після вікна
+assert.equal(ok({ lastCheckAt: ago(at('14:37'), 30) }, '14:37'), false); // вдень раз на 60
+assert.equal(ok({ lastCheckAt: ago(at('15:07'), 60) }, '15:07'), true);
+assert.equal(ok({ lastCheckAt: ago(at('15:07'), 52) }, '15:07'), true);  // запізнення cron — допуск
+assert.equal(ok({ lastCheckAt: ago(at('19:37'), 30) }, '19:37'), true);  // після 19 — кожні 30 хв
+assert.equal(ok({ lastCheckAt: ago(at('19:37'), 30), lastChangeDay: '28.11.2026' }, '19:37'), false); // після зміни — 60 хв
+assert.equal(ok({ lastCheckAt: ago(at('20:07'), 60), lastChangeDay: '28.11.2026' }, '20:07'), true);
+assert.equal(ok({ lastCheckAt: ago(at('19:37'), 30), lastChangeDay: '27.11.2026' }, '19:37'), true);  // вчорашня зміна не рахується
 console.log('Розклад OK');
