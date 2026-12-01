@@ -13,7 +13,7 @@ const TZ = 'Europe/Kyiv';
 
 const WINDOW_START = 12 * 60; // з 12:00 (у хвилинах від півночі)
 const WINDOW_END = 23 * 60 + 40; // до ~23:30 (останній запуск cron о 23:37)
-const FAST_FROM = 19; // після 19:00 частіше, якщо змін ще не було
+const FAST_FROM = 19; // після 19:00 частіше, поки графік на завтра не опубліковано
 const SLOW_MIN = 60;
 const FAST_MIN = 30; // сайт оновлюється приблизно раз на 30 хв
 const TOLERANCE_MIN = 10; // cron у GitHub запізнюється, тож допуск з запасом
@@ -42,6 +42,35 @@ function saveState(s) {
   fs.writeFileSync(STATE_FILE, JSON.stringify(s, null, 2) + '\n');
 }
 
+// ---------- графік на завтра ----------
+// «Очікується», порожньо чи «—» — графік ще не опубліковано
+export const isPending = (v) => !v || v === '—' || /очіку/i.test(v);
+
+// Чи вже є години на завтра (будь-яка дата, крім сьогоднішньої, не в очікуванні)
+export function tomorrowKnown(values = {}, today) {
+  const future = Object.entries(values).filter(([d]) => d !== today);
+  return future.length > 0 && future.every(([, v]) => !isPending(v));
+}
+
+// Що змінилось між попереднім і новим станом.
+// Нова дата в таблиці (ранковий зсув рядків) — не зміна, якщо там ще «Очікується».
+export function diff(prev = {}, values) {
+  const published = []; // дата: було «Очікується» (або не було) → зʼявились години
+  const changed = []; // вже опубліковані години змінились
+  for (const [d, v] of Object.entries(values)) {
+    const was = prev[d];
+    if (was === v) continue;
+    if (isPending(v)) {
+      if (was !== undefined && !isPending(was)) changed.push(d); // графік зняли
+    } else if (was === undefined || isPending(was)) {
+      published.push(d);
+    } else {
+      changed.push(d);
+    }
+  }
+  return { published, changed };
+}
+
 // ---------- чи час перевіряти ----------
 export function needCheck(state, now = new Date()) {
   const k = kyivParts(now);
@@ -49,8 +78,8 @@ export function needCheck(state, now = new Date()) {
   if (mins < WINDOW_START || mins > WINDOW_END) {
     return { ok: false, why: `поза вікном 12:00–23:30 (${k.hour}:${String(k.minute).padStart(2, '0')})` };
   }
-  const changedToday = state.lastChangeDay === k.day;
-  const interval = changedToday ? SLOW_MIN : (k.hour >= FAST_FROM ? FAST_MIN : SLOW_MIN);
+  const waiting = !tomorrowKnown(state.values, k.day);
+  const interval = waiting && k.hour >= FAST_FROM ? FAST_MIN : SLOW_MIN;
   if (!state.lastCheckAt) return { ok: true, interval };
   const sinceMin = (now - new Date(state.lastCheckAt)) / 60000;
   if (sinceMin + TOLERANCE_MIN < interval) {
@@ -119,13 +148,17 @@ async function sendSlack(text) {
   if (!res.ok) throw new Error(`Slack ${res.status}: ${await res.text()}`);
 }
 
-function formatMessage({ values, updated }, prev, first) {
+export function formatMessage({ values, updated }, { published = [], changed = [] } = {}, first = false) {
   const lines = Object.entries(values).map(([d, v]) => {
-    const mark = !first && prev[d] !== v ? ' 🔄' : '';
+    const mark = first ? '' : published.includes(d) ? ' 🆕' : changed.includes(d) ? ' 🔄' : '';
     return `• *${d}*: ${v}${mark}`;
   });
+  let title;
+  if (first) title = 'поточний графік';
+  else if (!changed.length) title = `графік на ${published.map((d) => d.slice(0, 5)).join(', ')} опубліковано`;
+  else title = 'графік змінився';
   return [
-    `⚡ *Черга ${QUEUE}* — ${first ? 'поточний графік' : 'графік змінився'}`,
+    `⚡ *Черга ${QUEUE}* — ${title}`,
     ...lines,
     updated ? `_Оновлено на сайті: ${updated}_` : null,
     `<${URL}|Відкрити сайт>`,
@@ -156,17 +189,15 @@ async function main() {
   const data = parse(html);
   console.log('Знайдено:', data);
 
-  const prev = state.values || {};
   const first = !state.values;
-  // порівнюємо лише дати, які є і зараз, і були раніше, плюс нові дати
-  const changed = first || Object.entries(data.values).some(([d, v]) => prev[d] !== v);
+  const d = diff(state.values, data.values);
 
-  if (changed) {
-    await sendSlack(formatMessage(data, prev, first));
-    if (!first) state.lastChangeDay = kyivParts(now).day;
+  if (first || d.published.length || d.changed.length) {
+    await sendSlack(formatMessage(data, d, first));
   } else {
     console.log('Змін немає.');
   }
+  delete state.lastChangeDay; // більше не використовується
 
   if (!HTML_FILE) {
     state.values = data.values;
