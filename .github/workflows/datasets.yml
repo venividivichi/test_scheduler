@@ -1,0 +1,47 @@
+name: data.gov.ua datasets
+
+on:
+  schedule:
+    # Щогодини; пише лише при зміні статусу + одне нагадування на день
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datasets-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Перевірка наборів
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: node datasets.js
+
+      - name: Зберегти стан
+        run: |
+          if [ -z "$(git status --porcelain datasets-state.json)" ]; then
+            echo "Стан не змінився"; exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datasets-state.json
+          git commit -m "datasets: $(TZ=Europe/Kyiv date '+%d.%m %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
