@@ -1,9 +1,8 @@
 name: data.gov.ua datasets
 
 on:
-  schedule:
-    # Щогодини; пише лише при зміні статусу + одне нагадування на день
-    - cron: '41 * * * *'
+  # Запускає cron-job.org (щогодини) через GitHub API, як і roe-monitor.yml.
+  # Пише лише при зміні статусу + одне нагадування на день.
   workflow_dispatch:
 
 permissions:

@@ -29,7 +29,7 @@ node check.js --force --dry-run   # реальний запит, без Slack
 - Години й інтервали: константи на початку `check.js`.
 
 ## Набори даних data.gov.ua
-`datasets.js` (workflow `.github/workflows/datasets.yml`, щогодини) перевіряє `metadata_modified` 7 наборів і пише в той самий Slack:
+`datasets.js` (workflow `.github/workflows/datasets.yml`, щогодини запускає cron-job.org) перевіряє `metadata_modified` 7 наборів і пише в той самий Slack:
 - 🟡 якщо набір не оновлювався 30+ год, 🔴 якщо 36+ год, ✅ коли знову оновився;
 - поки проблема триває, одне нагадування на день (після 10:00);
 - ⚠️ якщо API не відповідає 2 перевірки поспіль.
