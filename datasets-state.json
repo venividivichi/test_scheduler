@@ -14,11 +14,12 @@
     },
     "licplatewanted": {
       "status": "ok",
-      "modified": "2026-12-04T21:08:51.323Z"
+      "modified": "2026-12-04T21:08:51.323Z",
+      "errors": 1
     },
     "a3c1b234-bb21-430f-95e7-77f3b8c6ba81": {
       "status": "ok",
-      "modified": "2026-12-04T03:22:44.377Z"
+      "modified": "2026-12-05T03:24:52.538Z"
     },
     "ac1a3a9d-512b-446b-9b0c-1383d38ce474": {
       "status": "ok",
@@ -26,7 +27,8 @@
     },
     "30b67898-1968-4d99-8058-298b56f22bff": {
       "status": "ok",
-      "modified": "2026-12-04T08:27:33.356Z"
+      "modified": "2026-12-04T08:27:33.356Z",
+      "errors": 1
     }
   },
   "lastReminderDay": "03.12.2026"
