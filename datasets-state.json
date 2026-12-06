@@ -1,7 +1,7 @@
 {
   "datasets": {
     "59f1b577-198c-403f-9b1a-39e4d6ab12e9": {
-      "status": "ok",
+      "status": "warning",
       "modified": "2026-12-05T09:35:59.200Z"
     },
     "44a87652-d6e3-45c6-b9be-1cc151d725f8": {
@@ -29,5 +29,5 @@
       "modified": "2026-12-06T08:27:49.471Z"
     }
   },
-  "lastReminderDay": "03.12.2026"
+  "lastReminderDay": "06.12.2026"
 }
