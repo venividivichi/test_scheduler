@@ -1,7 +1,7 @@
 {
   "datasets": {
     "59f1b577-198c-403f-9b1a-39e4d6ab12e9": {
-      "status": "warning",
+      "status": "alert",
       "modified": "2026-12-11T09:37:12.987Z"
     },
     "44a87652-d6e3-45c6-b9be-1cc151d725f8": {
@@ -14,7 +14,7 @@
     },
     "licplatewanted": {
       "status": "ok",
-      "modified": "2026-12-11T21:09:12.464Z"
+      "modified": "2026-12-12T21:09:14.796Z"
     },
     "a3c1b234-bb21-430f-95e7-77f3b8c6ba81": {
       "status": "ok",
@@ -29,5 +29,5 @@
       "modified": "2026-12-12T08:27:22.327Z"
     }
   },
-  "lastReminderDay": "12.12.2026"
+  "lastReminderDay": "13.12.2026"
 }
