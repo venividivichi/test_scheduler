@@ -9,7 +9,7 @@
       "modified": "2026-12-18T13:31:19.971Z"
     },
     "weaponswanted": {
-      "status": "warning",
+      "status": "alert",
       "modified": "2026-12-17T14:41:37.806Z"
     },
     "licplatewanted": {
@@ -29,5 +29,5 @@
       "modified": "2026-12-18T08:27:41.296Z"
     }
   },
-  "lastReminderDay": "18.12.2026"
+  "lastReminderDay": "19.12.2026"
 }
