@@ -1,16 +1,16 @@
 {
   "datasets": {
     "59f1b577-198c-403f-9b1a-39e4d6ab12e9": {
-      "status": "warning",
-      "modified": "2026-12-19T09:32:28.493Z"
+      "status": "ok",
+      "modified": "2026-12-20T16:09:48.527Z"
     },
     "44a87652-d6e3-45c6-b9be-1cc151d725f8": {
       "status": "ok",
       "modified": "2026-12-20T13:31:02.912Z"
     },
     "weaponswanted": {
-      "status": "alert",
-      "modified": "2026-12-17T14:41:37.806Z"
+      "status": "ok",
+      "modified": "2026-12-20T16:02:58.181Z"
     },
     "licplatewanted": {
       "status": "ok",
@@ -18,15 +18,15 @@
     },
     "a3c1b234-bb21-430f-95e7-77f3b8c6ba81": {
       "status": "ok",
-      "modified": "2026-12-20T15:45:07.967Z"
+      "modified": "2026-12-20T16:40:35.672Z"
     },
     "ac1a3a9d-512b-446b-9b0c-1383d38ce474": {
       "status": "ok",
       "modified": "2026-12-20T10:06:37.115Z"
     },
     "30b67898-1968-4d99-8058-298b56f22bff": {
-      "status": "alert",
-      "modified": "2026-12-18T08:27:41.296Z"
+      "status": "ok",
+      "modified": "2026-12-20T16:07:45.097Z"
     }
   },
   "lastReminderDay": "20.12.2026"
