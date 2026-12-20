@@ -13,7 +13,7 @@
       "modified": "2026-12-17T14:41:37.806Z"
     },
     "licplatewanted": {
-      "status": "ok",
+      "status": "warning",
       "modified": "2026-12-18T21:09:16.781Z"
     },
     "a3c1b234-bb21-430f-95e7-77f3b8c6ba81": {
@@ -29,5 +29,5 @@
       "modified": "2026-12-18T08:27:41.296Z"
     }
   },
-  "lastReminderDay": "19.12.2026"
+  "lastReminderDay": "20.12.2026"
 }
