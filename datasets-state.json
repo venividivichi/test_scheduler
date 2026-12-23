@@ -6,7 +6,8 @@
     },
     "44a87652-d6e3-45c6-b9be-1cc151d725f8": {
       "status": "ok",
-      "modified": "2026-12-22T13:31:59.200Z"
+      "modified": "2026-12-22T13:31:59.200Z",
+      "errors": 1
     },
     "weaponswanted": {
       "status": "ok",
