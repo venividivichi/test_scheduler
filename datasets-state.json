@@ -10,14 +10,14 @@
     },
     "weaponswanted": {
       "status": "ok",
-      "modified": "2026-12-24T14:41:42.045Z"
+      "modified": "2026-12-25T14:42:22.980Z"
     },
     "licplatewanted": {
       "status": "ok",
       "modified": "2026-12-24T21:09:14.229Z"
     },
     "a3c1b234-bb21-430f-95e7-77f3b8c6ba81": {
-      "status": "warning",
+      "status": "alert",
       "modified": "2026-12-24T02:26:11.456Z"
     },
     "ac1a3a9d-512b-446b-9b0c-1383d38ce474": {
