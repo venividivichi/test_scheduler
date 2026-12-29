@@ -13,11 +13,11 @@
       "modified": "2026-12-27T14:41:24.506Z"
     },
     "licplatewanted": {
-      "status": "warning",
+      "status": "alert",
       "modified": "2026-12-27T21:09:09.867Z"
     },
     "a3c1b234-bb21-430f-95e7-77f3b8c6ba81": {
-      "status": "ok",
+      "status": "warning",
       "modified": "2026-12-28T03:11:06.340Z"
     },
     "ac1a3a9d-512b-446b-9b0c-1383d38ce474": {
