@@ -17,7 +17,7 @@
       "modified": "2026-12-30T14:00:48.414Z"
     },
     "a3c1b234-bb21-430f-95e7-77f3b8c6ba81": {
-      "status": "ok",
+      "status": "warning",
       "modified": "2026-12-30T01:57:07.938Z"
     },
     "ac1a3a9d-512b-446b-9b0c-1383d38ce474": {
@@ -29,5 +29,5 @@
       "modified": "2026-12-30T08:27:50.462Z"
     }
   },
-  "lastReminderDay": "29.12.2026"
+  "lastReminderDay": "31.12.2026"
 }
